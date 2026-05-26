@@ -1,0 +1,69 @@
+[package]
+name = "game-streaming-agent"
+version = "2.1.0"
+edition = "2021"
+description = "Game streaming server agent - desktop capture, RLE compression, WebRTC streaming"
+
+[dependencies]
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+# WebRTC
+webrtc = "0.10"
+webrtc-data = "0.9"
+bytes = "1"
+
+# WebSocket client
+tokio-tungstenite = "0.23"
+tungstenite = "0.23"
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client for REST API (auth + session management)
+reqwest = { version = "0.12", features = ["json"] }
+
+# Audio capture
+cpal = "0.15"
+
+# Opus codec
+opus = "0.3"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Image processing
+image = "0.25"
+
+# Config
+toml = "0.8"
+
+# Async runtime
+futures-util = "0.3"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_Foundation",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire = "0.8"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2"
+core-foundation = "0.9"
+core-graphics = "0.23"
+core-media = "0.1"
+screen-capture-kit = "0.1"
+
+[[bin]]
+name = "agent"
+path = "src/main.rs"
